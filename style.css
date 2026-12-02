@@ -1,0 +1,51 @@
+/* The page-specific styles hold the original responsive grids, type and colors. */
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+interact-element { display: contents; }
+wow-image picture, wow-image img { display: block; width: 100%; height: 100%; }
+wow-video { display: block; position: relative; }
+#comp-mjslxcfl[data-parallax] {
+  animation: none !important;
+  transform: translate3d(0, var(--portrait-shift, 0px), 0);
+}
+wow-video video::-webkit-media-controls,
+wow-video video::-webkit-media-controls-start-playback-button { display: none !important; }
+wow-video video { pointer-events: none; width: 100%; height: 100%; object-fit: cover; opacity: 1 !important; }
+[data-interact-enter="playing"], [data-continuous] { animation-play-state: running !important; }
+.portfolio-form input[type="tel"], .meeting-fields input {
+  box-sizing: border-box; width: 100%; min-width: 0; height: 44px;
+  padding: .5rem; border: 0; border-bottom: 1px solid currentColor;
+  border-radius: 0; background: transparent; color: inherit; font: inherit;
+}
+.meeting-fields { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; }
+.form-feedback { margin-block: .6rem; font: inherit; }
+.portfolio-menu { border: 0; padding: 0; width: min(94vw, 25rem); color: white; background: #580016; }
+.portfolio-menu::backdrop { background: rgb(0 0 0 / 60%); }
+.portfolio-menu nav { display: flex; flex-direction: column; padding: 1.5rem; gap: 1.4rem; }
+.portfolio-menu a, .portfolio-menu button { text-decoration: underline; font: 1.3rem futura-lt-w01-book, sans-serif; color: inherit; }
+.portfolio-menu button { align-self: flex-end; background: none; border: 0; cursor: pointer; }
+.post-list .pro-gallery, .post-list .pro-gallery-margin-container { height: auto !important; overflow: visible !important; }
+.post-list .pro-gallery-margin-container { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.post-list .item-link-wrapper { display: contents; }
+.post-list .gallery-item-container { position: relative !important; inset: auto !important; opacity: 1 !important; display: block !important; width: auto !important; }
+.post-list .gallery-item-container * { max-width: 100%; }
+.post-list .item-action { pointer-events: none; }
+.preferences {
+  box-sizing: border-box; position: fixed; z-index: 9999; bottom: 3.4%; left: 2.4%; right: 2.4%;
+  padding: 24px; border: 1px solid #ccc; border-radius: 8px; background: white; color: #141414;
+  font: 15px/1.35 Arial,sans-serif; box-shadow: 0 3px 20px #0002;
+}
+.preferences h2 { font: bold 15px/1.4 Arial,sans-serif; margin: 0 0 10px; }
+.preferences p { margin: 0; max-width: 67rem; }
+.preferences footer { display: flex; align-items: end; gap: 8px; margin-top: 12px; }
+.preferences button { cursor: pointer; border: 0; padding: 12px 16px; border-radius: 4px; background: #1833bf; color: white; font: bold 14px/1.2 Arial,sans-serif; min-width: 16%; }
+.preferences button:first-child { margin-right: auto; min-width: 0; background: none; color: #1833bf; text-decoration: underline; padding-left: 0; }
+.preferences details { margin-top: .5rem; }
+.preferences [hidden] { display: none; }
+@media(max-width:700px) {
+  .post-list .pro-gallery-margin-container { grid-template-columns: 1fr; }
+  .preferences { padding: 16px; bottom: 10px; }
+  .preferences footer { flex-wrap: wrap; align-items: center; }
+  .preferences button { min-width: 0; flex: 1; padding-inline: 8px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
